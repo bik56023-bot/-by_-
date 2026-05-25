@@ -5,6 +5,7 @@
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { parseKnowledgeCSV } from "./data/mathKnowledge";
+import { generateKnowledgeHtml } from "./data/generateKnowledgeHtml";
 import { KnowledgePoint, CourseRoute } from "./types";
 import { motion, AnimatePresence } from "motion/react";
 import { 
@@ -208,10 +209,10 @@ export default function App() {
     document.body.removeChild(link);
   };
 
-  // Active point handling path for dynamic iframe
-  const iframeSrc = useMemo(() => {
+  // Active point handling HTML for dynamic local iframe srcDoc
+  const iframeSrcDoc = useMemo(() => {
     if (!selectedPoint) return "";
-    return `./knowledge/${encodeURIComponent(selectedPoint.name)}.html`;
+    return generateKnowledgeHtml(selectedPoint.name);
   }, [selectedPoint]);
 
   return (
@@ -775,7 +776,7 @@ export default function App() {
                       {/* Active interactive iframe pointing to express dynamic html route */}
                       <iframe
                         key={selectedPoint.id}
-                        src={iframeSrc}
+                        srcDoc={iframeSrcDoc}
                         className="w-full h-full border-0 rounded-2xl"
                         referrerPolicy="no-referrer"
                         title={selectedPoint.name}
