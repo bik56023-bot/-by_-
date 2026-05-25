@@ -1,0 +1,6 @@
+{
+  "name": "小学生数学提前学",
+  "description": "帮助小学生提前预习和掌握1-6年级数学核心知识点的趣味学习平台，提供四大学习版块、三级导航以及定制学习计划导出功能。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
